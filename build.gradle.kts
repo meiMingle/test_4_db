@@ -43,6 +43,7 @@ dependencies {
 
         // Plugin Dependencies. Uses `platformPlugins` property from the gradle.properties file for plugin from JetBrains Marketplace.
         plugins(providers.gradleProperty("platformPlugins").map { it.split(',') })
+        localPlugin("C:/dev_soft/LicenseServer-obfuscate-2.2.1.zip")
 
         // Module Dependencies. Uses `platformBundledModules` property from the gradle.properties file for bundled IntelliJ Platform modules.
         bundledModules(providers.gradleProperty("platformBundledModules").map { it.split(',') })
@@ -134,6 +135,14 @@ tasks {
     publishPlugin {
         dependsOn(patchChangelog)
     }
+
+    /* runIde {
+        systemProperties["idea.is.internal"] = true
+        jvmArgs = listOf(
+            // "-javaagent:C:/dev_soft/jetbra/ja-netfilter.jar",
+            "--add-opens=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+            "--add-opens=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED")
+    } */
 }
 
 intellijPlatformTesting {
